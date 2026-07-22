@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciasat, Gerenciamento via Satélite | Telemetria, Gestão de Frota e Proteção Veicular</title>
+<meta name="description" content="Desde 2011 em Ribeirão Preto: telemetria inteligente, gestão logística de frota, rastreamento e proteção veicular. Mais de 10 mil clientes e meio bilhão em patrimônio monitorado.">
+<!--
+  ██ PENDÊNCIAS [VALIDAR] ANTES DE PUBLICAR ██
+  1. Links da Área do Cliente / 2ª via boleto / Monitoramento STC / Tracking 4.0 (portais externos, URLs no site antigo)
+  2. "Desde 2011": confirmar tempo de mercado atual
+  3. Números institucionais (10K / 500MI / 30K / 95%): revalidar se seguem atuais
+  4. [RESOLVIDO 22/07] Link da LP agora aponta pra /protecao-veicular/ (rota interna do mesmo domínio)
+  5. Logos de clientes/parceiros (seção existe no site antigo, imagens não vieram no download, pedir ao cliente)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#071627;
+    --navy-800:#0B2440;
+    --navy-700:#123255;
+    --orange:#F26522;
+    --sat-blue:#35A8DC;
+    --ice:#EAF3FA;
+    --white:#FFFFFF;
+    --ink:#0B2440;
+    --line:rgba(53,168,220,.2);
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    font-family:'Instrument Sans',system-ui,sans-serif;
+    background:var(--navy-900);color:var(--ice);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  .eyebrow{
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sat-blue);display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--orange);flex:none}
+  h2{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(1.55rem,3vw,2.2rem);
+    color:var(--white);line-height:1.15;margin:14px 0;
+  }
+  .sub{color:#B9CFE2;max-width:44rem;font-size:1.04rem}
+  section{padding:78px 0}
+
+  /* ---------- utility bar ---------- */
+  .utilbar{
+    background:var(--navy-800);border-bottom:1px solid var(--line);
+    font-size:.82rem;
+  }
+  .utilbar .wrap{
+    display:flex;justify-content:flex-end;gap:22px;padding:8px 24px;
+  }
+  .utilbar a{
+    color:#8FABC4;text-decoration:none;
+    display:flex;align-items:center;gap:6px;
+  }
+  .utilbar a:hover{color:var(--white)}
+  .utilbar a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,22,39,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;padding:14px 24px;
+  }
+  .nav img{height:42px;width:auto}
+  .nav ul{display:flex;gap:26px;list-style:none}
+  .nav ul a{
+    text-decoration:none;font-weight:600;font-size:.95rem;color:#B9CFE2;
+  }
+  .nav ul a:hover{color:var(--white)}
+  .nav .cta-sm{
+    background:var(--orange);color:var(--white);text-decoration:none;
+    font-weight:700;font-size:.92rem;padding:11px 20px;border-radius:999px;
+    white-space:nowrap;
+  }
+
+  /* ---------- hero: a central ---------- */
+  .hero{position:relative;overflow:hidden;padding:84px 0 70px}
+  .radar{
+    position:absolute;top:50%;right:-260px;transform:translateY(-50%);
+    width:760px;height:760px;border-radius:50%;pointer-events:none;
+    background:
+      radial-gradient(circle, transparent 34%, rgba(53,168,220,.13) 34.5%, transparent 36%),
+      radial-gradient(circle, transparent 54%, rgba(53,168,220,.11) 54.5%, transparent 56%),
+      radial-gradient(circle, transparent 74%, rgba(53,168,220,.09) 74.5%, transparent 76%),
+      radial-gradient(circle, transparent 94%, rgba(242,101,34,.10) 94.5%, transparent 96%);
+  }
+  .radar::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(53,168,220,.22), transparent 70deg, transparent 360deg);
+    animation:sweep 7s linear infinite;
+  }
+  @keyframes sweep{to{transform:rotate(360deg)}}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  h1{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(2rem,4.2vw,3.1rem);
+    line-height:1.1;color:var(--white);margin:18px 0 20px;
+  }
+  h1 em{font-style:normal;color:var(--orange)}
+  .hero .sub{margin-bottom:30px}
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(3,auto);gap:34px;
+    margin-top:36px;
+  }
+  .hstat b{
+    font-family:'Archivo Black',sans-serif;font-size:1.5rem;color:var(--white);display:block;
+  }
+  .hstat b i{font-style:normal;color:var(--sat-blue);font-size:.7em}
+  .hstat span{font-size:.83rem;color:#8FABC4}
+  .hero-shot{position:relative}
+  .hero-shot img{border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+  .hero-shot .live{
+    position:absolute;top:-14px;left:20px;
+    background:var(--navy-800);border:1px solid var(--line);
+    border-radius:999px;padding:7px 16px;
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;color:var(--ice);
+  }
+  .hero-shot .live::before{
+    content:"";width:9px;height:9px;border-radius:50%;background:#39D98A;
+    box-shadow:0 0 0 0 rgba(57,217,138,.6);
+    animation:pulse 2s ease-out infinite;
+  }
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(57,217,138,0)}100%{box-shadow:0 0 0 0 rgba(57,217,138,0)}}
+
+  /* ---------- a bifurcação ---------- */
+  .fork{background:var(--navy-800);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .fork-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:38px}
+  .lane{
+    position:relative;border-radius:var(--radius);
+    padding:38px 34px 34px;overflow:hidden;
+    background:var(--navy-900);border:1px solid var(--line);
+    display:flex;flex-direction:column;gap:14px;
+  }
+  /* faixa de rodovia no topo de cada pista */
+  .lane::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:5px;
+    background:repeating-linear-gradient(90deg, var(--orange) 0 34px, transparent 34px 58px);
+  }
+  .lane.b2c::before{background:repeating-linear-gradient(90deg, var(--sat-blue) 0 34px, transparent 34px 58px)}
+  .lane .who{
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    font-size:.88rem;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);
+  }
+  .lane.b2c .who{color:var(--sat-blue)}
+  .lane h3{font-family:'Archivo Black',sans-serif;font-size:1.5rem;color:var(--white);line-height:1.2}
+  .lane p{color:#B9CFE2;font-size:.99rem;flex:1}
+  .lane .go{
+    align-self:flex-start;text-decoration:none;font-weight:700;
+    color:var(--white);display:flex;align-items:center;gap:8px;
+    border-bottom:2px solid var(--orange);padding-bottom:3px;
+  }
+  .lane.b2c .go{border-color:var(--sat-blue)}
+  .lane .go:hover{gap:12px}
+  .lane .go{transition:gap .15s ease}
+
+  /* ---------- soluções (ala 1) ---------- */
+  .solgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:38px}
+  .solcard{
+    background:var(--navy-800);border:1px solid var(--line);
+    border-radius:var(--radius);padding:30px 28px;
+  }
+  .solcard .cat{
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--orange);display:block;margin-bottom:8px;
+  }
+  .solcard h3{color:var(--white);font-size:1.18rem;font-weight:700;margin-bottom:10px}
+  .solcard p{color:#B9CFE2;font-size:.95rem;margin-bottom:14px}
+  .solcard .mods{display:flex;flex-wrap:wrap;gap:8px}
+  .solcard .mod{
+    font-size:.8rem;font-weight:600;color:var(--sat-blue);
+    background:rgba(53,168,220,.1);border:1px solid rgba(53,168,220,.28);
+    border-radius:999px;padding:4px 12px;
+  }
+
+  /* ---------- pilares ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .pillar{border-left:3px solid var(--orange);padding:6px 0 6px 22px}
+  .pillar h3{color:var(--white);font-size:1.1rem;font-weight:700;margin-bottom:8px}
+  .pillar p{color:#B9CFE2;font-size:.94rem}
+
+  /* ---------- proteção (ala 2) ---------- */
+  .protecao{background:var(--navy-800)}
+  .prot-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  .prot-list{list-style:none;display:grid;gap:12px;margin:22px 0 30px}
+  .prot-list li{padding-left:26px;position:relative;color:#CFE0EE}
+  .prot-list li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:700}
+  .prot-list li strong{color:var(--white)}
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--orange);color:var(--white);
+    font-weight:700;font-size:1.05rem;
+    padding:15px 28px;border-radius:999px;
+    text-decoration:none;border:none;cursor:pointer;
+    box-shadow:0 8px 28px rgba(242,101,34,.35);
+    transition:transform .15s ease;
+  }
+  .cta:hover{transform:translateY(-2px)}
+  .prot-side{
+    background:var(--navy-900);border:1px solid var(--line);
+    border-radius:var(--radius);padding:36px 32px;
+  }
+  .prot-side .big{
+    font-family:'Archivo Black',sans-serif;font-size:2.4rem;color:var(--white);line-height:1.05;
+  }
+  .prot-side .big em{font-style:normal;color:var(--sat-blue)}
+  .prot-side p{color:#8FABC4;font-size:.93rem;margin-top:14px}
+
+  /* ---------- depoimentos ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:38px}
+  .q{
+    background:var(--navy-800);border:1px solid var(--line);
+    border-radius:var(--radius);padding:28px 26px;
+  }
+  .q p{color:var(--ice);font-size:.99rem;line-height:1.55}
+  .q p .hl{background:rgba(242,101,34,.22);padding:0 4px;border-radius:4px}
+  .q .by{margin-top:14px;color:#8FABC4;font-size:.88rem}
+  .q .by strong{color:var(--sat-blue)}
+
+  /* ---------- empresa ---------- */
+  .empresa-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:center}
+  .adv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  .adv div{
+    background:var(--navy-800);border:1px solid var(--line);
+    border-radius:10px;padding:14px 16px;
+    font-size:.9rem;font-weight:600;color:var(--ice);
+    display:flex;align-items:center;gap:10px;
+  }
+  .adv div::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
+  .empresa-side img{border-radius:12px;box-shadow:0 18px 55px rgba(0,0,0,.45)}
+  .empresa-side .cap{margin-top:12px;font-size:.85rem;color:#8FABC4;text-align:center}
+
+  /* ---------- contato ---------- */
+  .contato{background:var(--navy-800);border-top:1px solid var(--line)}
+  .cont-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .cont{
+    background:var(--navy-900);border:1px solid var(--line);
+    border-radius:var(--radius);padding:28px 26px;
+  }
+  .cont .lbl{
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sat-blue);display:block;margin-bottom:10px;
+  }
+  .cont b{color:var(--white);font-size:1.12rem;display:block;margin-bottom:4px}
+  .cont p{color:#8FABC4;font-size:.92rem}
+  .cont a{color:var(--white);text-decoration:none;font-weight:600}
+  .cont a:hover{color:var(--orange)}
+
+  footer{padding:36px 0 46px;color:#8FABC4;font-size:.87rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  footer img{height:40px;width:auto}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:920px){
+    .nav ul{display:none}
+    .hero-grid,.fork-grid,.prot-grid,.empresa-grid{grid-template-columns:1fr}
+    .hero{padding:56px 0}
+    .hero-stats{grid-template-columns:repeat(3,auto);gap:20px}
+    .solgrid,.quotes{grid-template-columns:1fr}
+    .pillars{grid-template-columns:1fr;gap:26px}
+    .cont-grid{grid-template-columns:1fr}
+    .adv{grid-template-columns:1fr}
+    section{padding:56px 0}
+    .radar{display:none}
+    .utilbar .wrap{justify-content:center;flex-wrap:wrap;gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- barra de serviços do cliente atual (links [VALIDAR] no site antigo) -->
+<div class="utilbar">
+  <div class="wrap">
+    <a href="#contato">2ª via de boleto</a>
+    <a href="#contato">Área do cliente</a>
+    <a href="#contato">Monitoramento STC</a>
+    <a href="#contato">Tracking 4.0</a>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="wrap">
+    <img src="assets/logo_ciasat_hz.png" alt="Ciasat, Gerenciamento via Satélite">
+    <ul>
+      <li><a href="#logistica">Soluções logísticas</a></li>
+      <li><a href="#protecao">Proteção veicular</a></li>
+      <li><a href="#empresa">A empresa</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="cta-sm" href="#contato">Falar com um especialista</a>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="radar" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Ribeirão Preto · atuação nacional · desde 2011</span>
+      <h1>Meio bilhão de reais sob nossos olhos. <em>Todos os dias.</em></h1>
+      <p class="sub">
+        A Ciasat é uma central de gerenciamento via satélite: telemetria inteligente, gestão logística de frota, rastreamento e proteção veicular, da transportadora nacional ao carro da sua garagem.
+      </p>
+      <div class="hero-stats">
+        <div class="hstat"><b>+10 mil</b><span>clientes ativos</span></div>
+        <div class="hstat"><b>30 mil<i>/dia</i></b><span>veículos monitorados</span></div>
+        <div class="hstat"><b>95%</b><span>dos casos com recuperação</span></div>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <span class="live">Central 24h em operação</span>
+      <img src="assets/image_apr_1.png" alt="Painel de monitoramento Ciasat: veículos em tempo real no mapa do Brasil">
+    </div>
+  </div>
+</header>
+
+<!-- ==================== A BIFURCAÇÃO ==================== -->
+<section class="fork" id="inicio">
+  <div class="wrap reveal">
+    <span class="eyebrow">Dois caminhos, a mesma central</span>
+    <h2>O que você quer proteger hoje?</h2>
+    <div class="fork-grid">
+      <a class="lane" href="#logistica" style="text-decoration:none">
+        <span class="who">Pra sua empresa</span>
+        <h3>Frota, logística e telemetria</h3>
+        <p>Controle de combustível, comportamento de condução, otimização de rotas e gestão completa da frota, com consultoria de especialistas e projeto sob medida pro seu segmento.</p>
+        <span class="go">Ver soluções pra frota →</span>
+      </a>
+      <a class="lane b2c" href="#protecao" style="text-decoration:none">
+        <span class="who">Pro seu veículo</span>
+        <h3>Proteção veicular e rastreamento</h3>
+        <p>Carro, moto ou utilitário protegido contra roubo, furto e colisão, sem análise de crédito, com rastreador que fica na sua mão e a mesma central que atende as grandes empresas.</p>
+        <span class="go">Conhecer a proteção →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ALA 1: LOGÍSTICA ==================== -->
+<section id="logistica">
+  <div class="wrap reveal">
+    <span class="eyebrow">Soluções tecnológicas 4.0</span>
+    <h2>Tudo que a sua frota gera de dado,<br>virando decisão de gestão.</h2>
+    <p class="sub">Não vendemos equipamento, desenhamos o projeto. Nossa equipe de tecnologia própria desenvolve as soluções e a consultoria define o que faz sentido pro seu tamanho e segmento.</p>
+    <div class="solgrid">
+      <div class="solcard">
+        <span class="cat">Rastreamento &amp; Telemetria</span>
+        <h3>Localização e dados do veículo em tempo real</h3>
+        <p>Posição precisa, tempos de viagem, saúde do veículo e comportamento de direção, com redundância satelital pra onde o celular não chega.</p>
+        <div class="mods"><span class="mod">Rastreamento</span><span class="mod">Tracking 4.0</span><span class="mod">Satelital C</span><span class="mod">Isca Eletrônica</span></div>
+      </div>
+      <div class="solcard">
+        <span class="cat">Gestão de Frota</span>
+        <h3>Custo por quilômetro sob controle</h3>
+        <p>Combustível, condução econômica, manutenção preventiva e preditiva, gestão de reboques e dos dispositivos da operação.</p>
+        <div class="mods"><span class="mod">Frota</span><span class="mod">Fuel Control</span><span class="mod">EcoDriving</span><span class="mod">Trailer Mgm</span><span class="mod">MDM</span></div>
+      </div>
+      <div class="solcard">
+        <span class="cat">Logística</span>
+        <h3>Rotas, entregas e a operação inteira num painel</h3>
+        <p>Planejamento e otimização de rotas de entrega, coleta e serviço de campo, com torre de controle e KPIs atualizados em tempo real.</p>
+        <div class="mods"><span class="mod">Logistics</span><span class="mod">Control Tower</span><span class="mod">Dashboard</span></div>
+      </div>
+      <div class="solcard">
+        <span class="cat">Por segmento</span>
+        <h3>Projeto desenhado pro seu mercado</h3>
+        <p>Cada operação tem sua lógica: máquina no talhão, linha urbana com horário, carro compartilhado por minuto. A solução acompanha.</p>
+        <div class="mods"><span class="mod">Agronegócio</span><span class="mod">Ônibus</span><span class="mod">CarSharing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PILARES ==================== -->
+<section style="padding-top:0">
+  <div class="wrap reveal">
+    <span class="eyebrow">Como trabalhamos</span>
+    <h2>Consultoria na entrada, suporte 24/7 pra sempre.</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Consultoria</h3>
+        <p>Nossos especialistas mapeiam a sua operação, desenham o projeto completo e acompanham a implantação, tecnologia certa no lugar certo.</p>
+      </div>
+      <div class="pillar">
+        <h3>Estrutura por nossa conta</h3>
+        <p>Servidores, rastreadores em comodato, conectividade e segurança: toda a infraestrutura é responsabilidade nossa, não sua.</p>
+      </div>
+      <div class="pillar">
+        <h3>Suporte 24/7</h3>
+        <p>Central própria funcionando todos os dias do ano, com equipe especializada em recuperação e garantia de equipamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ALA 2: PROTEÇÃO ==================== -->
+<section class="protecao" id="protecao">
+  <div class="wrap prot-grid reveal">
+    <div>
+      <span class="eyebrow">Ciasat Conecta · pessoa física e frota pequena</span>
+      <h2>A mesma central das grandes empresas, agora pro seu carro.</h2>
+      <p class="sub">Proteção veicular em parceria com a Conecta (associação regulamentada, com fundo garantidor) e rastreamento com aplicativo na sua mão.</p>
+      <ul class="prot-list">
+        <li><strong>Sem análise de crédito</strong> e sem análise de perfil de condutor</li>
+        <li>Cobertura contra <strong>roubo, furto e colisão</strong>, com guincho e assistência 24h</li>
+        <li><strong>Rastreador com acesso pra você</strong>, não só pra central</li>
+        <li>Ideal também pra <strong>frota pequena</strong>: prestadores de serviço, entregas, motos de trabalho</li>
+      </ul>
+      <a class="cta" href="/protecao-veicular/">Fazer uma cotação grátis →</a>
+    </div>
+    <div class="prot-side">
+      <div class="big">Recuperação em <em>95%</em> dos casos.</div>
+      <p>É o número da nossa central, a mesma que monitora 30 mil veículos por dia. Quando algo acontece não é um chatbot que atende, é a equipe especializada em recuperação, a qualquer hora.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DEPOIMENTOS ==================== -->
+<section>
+  <div class="wrap reveal">
+    <span class="eyebrow">Quem já é Ciasat</span>
+    <h2>A prova está na rua.</h2>
+    <div class="quotes">
+      <div class="q">
+        <p>“Satisfação total, tive minha moto <span class="hl">recuperada em menos de 1 hora</span>. Excelente serviço, com profissionais especializados. Recomendo!”</p>
+        <div class="by"><strong>Horestes Santos</strong></div>
+      </div>
+      <div class="q">
+        <p>“Empresa séria e competente, atende todas as expectativas no quesito rastreamento e telemetria avançada. Foi a solução das nossas necessidades.”</p>
+        <div class="by"><strong>Ana Rosa</strong></div>
+      </div>
+      <div class="q">
+        <p>“Melhor empresa de rastreamento do Brasil! Com certeza são comprometidos com o que oferecem em todo o serviço.”</p>
+        <div class="by"><strong>Antonio João</strong></div>
+      </div>
+      <div class="q">
+        <p>“Super indico: profissionais competentes, atenciosos, com preços justos. Só elogios para essa empresa.”</p>
+        <div class="by"><strong>Alceu Lima</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EMPRESA ==================== -->
+<section id="empresa" style="padding-top:0">
+  <div class="wrap empresa-grid reveal">
+    <div class="empresa-side">
+      <img src="assets/cia-sat-depoimento-danilo-ceo.png" alt="Danilo Santos, fundador e CEO da Ciasat: 'A inovação tecnológica faz parte do nosso DNA'">
+    </div>
+    <div>
+      <span class="eyebrow">A empresa</span>
+      <h2>Tecnologia própria, feita aqui dentro.</h2>
+      <p class="sub" style="margin-bottom:6px">
+        Somos uma empresa brasileira de gerenciamento via satélite, de Ribeirão Preto pro Brasil inteiro, desde 2011. Nosso time de tecnologia desenvolve as soluções <em>in-house</em>, por isso o sistema evolui no ritmo dos nossos clientes, não no de um fornecedor de fora.
+      </p>
+      <div class="adv">
+        <div>95% de casos com recuperação</div>
+        <div>Central própria 24 horas</div>
+        <div>Cobertura nacional</div>
+        <div>Aplicativo pro cliente</div>
+        <div>Alerta de sinistros</div>
+        <div>Garantia do equipamento</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTATO ==================== -->
+<section class="contato" id="contato">
+  <div class="wrap reveal">
+    <span class="eyebrow">Fale com a gente</span>
+    <h2>Um especialista, não um menu de atendimento.</h2>
+    <div class="cont-grid">
+      <div class="cont">
+        <span class="lbl">Central de vendas</span>
+        <b><a href="tel:+551635052040">(16) 3505-2040</a></b>
+        <b><a href="tel:+551635052055">(16) 3505-2055</a></b>
+        <p>Segunda a sexta, horário comercial<br><a href="mailto:contato@ciasat.com.br">contato@ciasat.com.br</a></p>
+      </div>
+      <div class="cont">
+        <span class="lbl">Central 24h · rastreamento e emergência</span>
+        <b><a href="tel:08009400506">0800 940 0506</a></b>
+        <p>Todos os dias, a qualquer hora. Ligação gratuita.</p>
+      </div>
+      <div class="cont">
+        <span class="lbl">Onde estamos</span>
+        <b>Ribeirão Preto · SP</b>
+        <p>Av. Anhanguera, 859<br>Alto da Boa Vista</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo_ciasat_hz.png" alt="Ciasat">
+    <div>© Ciasat Gerenciamento via Satélite · desde 2011<br>Proteção veicular em parceria com a Conecta, associação regulamentada com fundo garantidor.</div>
+  </div>
+</footer>
+
+<script>
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  }
+</script>
+</body>
+</html>

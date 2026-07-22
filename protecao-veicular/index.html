@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proteção Veicular Ciasat Conecta, cotação em minutos sem análise de crédito</title>
+<meta name="description" content="Proteção veicular e rastreamento pra quem a seguradora complica. Empresa de Ribeirão Preto com 10 mil clientes e 95% de recuperação. Cotação grátis pelo WhatsApp.">
+<!--
+  ██ PENDÊNCIAS [VALIDAR] ANTES DE PUBLICAR ██
+  1. WHATSAPP_NUMERO (const no fim do arquivo): número da central de cotação B2C
+  2. Preço "R$2/dia": derivado da call (proteção ~R$60/mês p/ carro simples), confirmar valor de largada
+  3. Tempo de mercado: "desde 2011" (site antigo diz 11 anos em 2022). Confirmar
+  4. Autorização pra usar os números institucionais (10K clientes / 95%) nesta frente B2C
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#071627;
+    --navy-800:#0B2440;
+    --navy-700:#123255;
+    --orange:#F26522;
+    --orange-soft:#FF8A4C;
+    --sat-blue:#35A8DC;
+    --ice:#EAF3FA;
+    --white:#FFFFFF;
+    --ink:#0B2440;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    font-family:'Instrument Sans',system-ui,sans-serif;
+    background:var(--navy-900);
+    color:var(--ice);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- eyebrow / labels ---------- */
+  .eyebrow{
+    font-family:'Saira Condensed',sans-serif;
+    font-weight:700;font-size:.95rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--sat-blue);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--orange);flex:none}
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 0;gap:16px;
+  }
+  .topbar img{height:48px;width:auto}
+  .topbar .since{
+    font-family:'Saira Condensed',sans-serif;font-weight:600;
+    font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--sat-blue);text-align:right;
+  }
+  .topbar .since strong{color:var(--white);display:block;font-size:.95rem}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:40px 0 72px;
+  }
+  /* ondas de radar da logo, como textura */
+  .hero::before{
+    content:"";position:absolute;inset:auto -20% -55% auto;
+    width:900px;height:900px;border-radius:50%;
+    background:
+      radial-gradient(circle, transparent 54%, rgba(53,168,220,.14) 54.5%, transparent 56%),
+      radial-gradient(circle, transparent 66%, rgba(53,168,220,.11) 66.5%, transparent 68%),
+      radial-gradient(circle, transparent 78%, rgba(242,101,34,.10) 78.5%, transparent 80%),
+      radial-gradient(circle, transparent 90%, rgba(53,168,220,.08) 90.5%, transparent 92%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:1.15fr .85fr;
+    gap:48px;align-items:center;
+  }
+  h1{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(2.1rem, 4.6vw, 3.4rem);
+    line-height:1.08;letter-spacing:-.01em;
+    color:var(--white);
+    margin:18px 0 20px;
+  }
+  h1 .flip{color:var(--orange)}
+  .hero p.sub{
+    font-size:1.13rem;color:#B9CFE2;max-width:34rem;margin-bottom:30px;
+  }
+  .hero p.sub strong{color:var(--white)}
+
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--orange);color:var(--white);
+    font-weight:700;font-size:1.08rem;
+    padding:16px 30px;border-radius:999px;
+    text-decoration:none;border:none;cursor:pointer;
+    box-shadow:0 8px 28px rgba(242,101,34,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(242,101,34,.45)}
+  .cta svg{flex:none}
+  .cta-note{margin-top:12px;font-size:.9rem;color:#8FABC4}
+
+  /* ---------- A PLACA (assinatura) ---------- */
+  .plate-zone{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .plate{
+    background:var(--white);
+    border:3px solid #0B0B0B;
+    border-radius:12px;
+    width:min(340px, 86vw);
+    overflow:hidden;
+    box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 0 0 2px #E4E4E4;
+    transform:rotate(-2deg);
+  }
+  .plate-band{
+    background:#003399;color:var(--white);
+    display:flex;justify-content:space-between;align-items:center;
+    padding:6px 14px;
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;
+  }
+  .plate-band .dot{width:9px;height:9px;border-radius:50%;background:var(--orange)}
+  .plate-price{
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    color:#0B0B0B;text-align:center;
+    font-size:clamp(3.2rem, 9vw, 4.6rem);
+    letter-spacing:.04em;line-height:1;
+    padding:18px 10px 6px;
+  }
+  .plate-price small{font-size:.38em;letter-spacing:.12em;vertical-align:middle}
+  .plate-legend{
+    text-align:center;color:#0B0B0B;
+    font-family:'Saira Condensed',sans-serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    padding-bottom:14px;
+  }
+  .plate-foot{font-size:.85rem;color:#8FABC4;text-align:center;max-width:300px}
+
+  /* ---------- barra de prova ---------- */
+  .proofbar{
+    background:var(--navy-800);
+    border-top:1px solid rgba(53,168,220,.2);
+    border-bottom:1px solid rgba(53,168,220,.2);
+  }
+  .proofbar .wrap{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:20px;padding:26px 24px;
+  }
+  .proof{
+    text-align:center;
+  }
+  .proof b{
+    font-family:'Archivo Black',sans-serif;font-size:1.55rem;
+    color:var(--white);display:block;
+  }
+  .proof span{font-size:.85rem;color:#8FABC4}
+  .proof b em{color:var(--orange);font-style:normal}
+
+  /* ---------- seções ---------- */
+  section{padding:76px 0}
+  h2{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(1.6rem, 3.2vw, 2.3rem);
+    color:var(--white);line-height:1.15;
+    margin:14px 0 14px;
+  }
+  .section-sub{color:#B9CFE2;max-width:38rem;font-size:1.05rem}
+
+  /* perfis */
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .chip{
+    background:var(--navy-800);
+    border:1px solid rgba(53,168,220,.25);
+    border-radius:999px;padding:12px 20px;
+    font-weight:600;font-size:.98rem;color:var(--ice);
+    display:flex;align-items:center;gap:9px;
+  }
+  .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
+
+  /* ---------- oferta dupla ---------- */
+  .dual{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;margin-top:36px}
+  .card{
+    background:var(--navy-800);
+    border:1px solid rgba(53,168,220,.22);
+    border-radius:var(--radius);
+    padding:34px 30px;
+    position:relative;
+  }
+  .card.main{
+    border:2px solid var(--orange);
+    box-shadow:0 14px 44px rgba(242,101,34,.14);
+  }
+  .card .tag{
+    position:absolute;top:-13px;left:28px;
+    background:var(--orange);color:var(--white);
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:4px 14px;border-radius:999px;
+  }
+  .card h3{
+    font-family:'Archivo Black',sans-serif;font-size:1.35rem;
+    color:var(--white);margin-bottom:6px;
+  }
+  .card .who{color:var(--sat-blue);font-weight:600;font-size:.95rem;margin-bottom:18px}
+  .card ul{list-style:none;display:grid;gap:11px;margin-bottom:8px}
+  .card li{padding-left:26px;position:relative;color:#CFE0EE;font-size:.99rem}
+  .card li::before{
+    content:"✓";position:absolute;left:0;top:0;
+    color:var(--orange);font-weight:700;
+  }
+  .card li strong{color:var(--white)}
+
+  /* ---------- passos ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .step{
+    background:var(--navy-800);border-radius:var(--radius);
+    border:1px solid rgba(53,168,220,.18);
+    padding:28px 24px;
+  }
+  .step .n{
+    font-family:'Saira Condensed',sans-serif;font-weight:700;
+    color:var(--orange);font-size:1rem;letter-spacing:.14em;
+    display:block;margin-bottom:10px;
+  }
+  .step h3{color:var(--white);font-size:1.12rem;font-weight:700;margin-bottom:8px}
+  .step p{color:#B9CFE2;font-size:.95rem}
+
+  /* ---------- depoimento + institucional ---------- */
+  .trust{background:var(--navy-800)}
+  .trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  blockquote{
+    font-size:1.35rem;line-height:1.5;color:var(--white);
+    font-weight:500;
+  }
+  blockquote .hl{background:rgba(242,101,34,.25);padding:0 4px;border-radius:4px}
+  .quote-by{margin-top:16px;color:#8FABC4;font-size:.95rem}
+  .quote-by strong{color:var(--sat-blue)}
+  .trust-side p{color:#B9CFE2;margin-bottom:16px}
+  .trust-side p strong{color:var(--white)}
+  .trust-side img{border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+
+  /* ---------- FAQ ---------- */
+  details{
+    background:var(--navy-800);
+    border:1px solid rgba(53,168,220,.18);
+    border-radius:12px;margin-bottom:12px;
+    overflow:hidden;
+  }
+  summary{
+    cursor:pointer;list-style:none;
+    padding:20px 24px;font-weight:600;color:var(--white);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--orange);font-size:1.4rem;font-weight:700;flex:none}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 24px 22px;color:#B9CFE2;font-size:.98rem}
+  details .a strong{color:var(--white)}
+
+  /* ---------- form ---------- */
+  .quote-sec{padding-bottom:90px}
+  .form-card{
+    background:var(--white);color:var(--ink);
+    border-radius:18px;padding:42px 38px;
+    margin-top:36px;
+    box-shadow:0 24px 70px rgba(0,0,0,.45);
+  }
+  .form-card h3{
+    font-family:'Archivo Black',sans-serif;font-size:1.4rem;margin-bottom:6px;
+  }
+  .form-card .fsub{color:#5B7288;margin-bottom:26px;font-size:.97rem}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field.full{grid-column:1/-1}
+  label{font-weight:600;font-size:.9rem;color:var(--ink)}
+  input,select{
+    font-family:inherit;font-size:1rem;
+    width:100%;min-width:0;
+    padding:13px 14px;border-radius:10px;
+    border:1.5px solid #C9D8E4;background:#F7FAFC;color:var(--ink);
+  }
+  input:focus,select:focus{outline:3px solid rgba(53,168,220,.4);border-color:var(--sat-blue)}
+  .form-card .cta{width:100%;justify-content:center;margin-top:22px;font-size:1.12rem}
+  .form-note{margin-top:14px;font-size:.85rem;color:#5B7288;text-align:center}
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid rgba(53,168,220,.15);
+    padding:34px 0 44px;color:#8FABC4;font-size:.88rem;
+  }
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  footer img{height:42px;width:auto}
+  footer .addr{line-height:1.7}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .plate-zone{order:-1}
+    .plate{transform:rotate(0)}
+    .proofbar .wrap{grid-template-columns:repeat(2,1fr)}
+    .dual{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .trust-grid{grid-template-columns:1fr}
+    .fgrid{grid-template-columns:1fr}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap topbar">
+  <img src="assets/logo_ciasat_hz.png" alt="Ciasat, Gerenciamento via Satélite">
+  <div class="since">Ribeirão Preto · SP<strong>Protegendo veículos desde 2011</strong></div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Proteção veicular · Ciasat Conecta</span>
+      <h1>A seguradora olha seu CPF.<br><span class="flip">A gente olha seu carro.</span></h1>
+      <p class="sub">
+        Proteção veicular <strong>sem análise de crédito e sem análise de perfil de condutor</strong>.
+        Carteira nova, carro modificado, nome restrito, moto de trabalho, aqui a cotação sai do mesmo jeito, em minutos.
+      </p>
+      <a class="cta" href="#cotacao">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-2.5-.8-4.6-2.6-5.9-4.9-.6-1-.9-2-.9-2.7 0-.8.4-1.5.8-1.9.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.5.9 1.9 2.2 3.1 2.7.3.1.5.1.7-.1l.7-.8c.2-.2.4-.3.6-.2l2 1c.2.1.4.2.4.4.1.1.1.5-.1 1.3z"/></svg>
+        Fazer minha cotação grátis
+      </a>
+      <p class="cta-note">Resposta pelo WhatsApp · sem compromisso · sem consulta ao seu nome</p>
+    </div>
+
+    <div class="plate-zone">
+      <div class="plate" aria-label="A partir de 2 reais por dia">
+        <div class="plate-band"><span>Ciasat · Conecta</span><span class="dot"></span></div>
+        <div class="plate-price"><small>A partir de</small> R$2<small>/DIA</small></div>
+        <div class="plate-legend">Seu carro protegido</div>
+      </div>
+      <p class="plate-foot">Valor de referência pra carro de passeio. O número exato sai na sua cotação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROVA ==================== -->
+<div class="proofbar">
+  <div class="wrap">
+    <div class="proof"><b>+10 mil</b><span>clientes ativos</span></div>
+    <div class="proof"><b><em>95%</em></b><span>dos casos com recuperação</span></div>
+    <div class="proof"><b>30 mil</b><span>veículos monitorados por dia</span></div>
+    <div class="proof"><b>24h</b><span>central própria, todos os dias</span></div>
+  </div>
+</div>
+
+<!-- ==================== QUEM ==================== -->
+<section>
+  <div class="wrap reveal">
+    <span class="eyebrow">Feita pra quem dirige de verdade</span>
+    <h2>Se a seguradora complicou,<br>é aqui que resolve.</h2>
+    <p class="section-sub">A gente não faz análise de perfil nem consulta seu nome. Se o veículo é seu e roda, tem proteção pra ele.</p>
+    <div class="chips">
+      <span class="chip">Motorista de aplicativo</span>
+      <span class="chip">Motoboy e entregador</span>
+      <span class="chip">Carteira recém-tirada</span>
+      <span class="chip">Nome com restrição</span>
+      <span class="chip">Carro rebaixado ou modificado</span>
+      <span class="chip">Já teve sinistro</span>
+      <span class="chip">Frota pequena da sua empresa</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OFERTA DUPLA ==================== -->
+<section style="padding-top:0">
+  <div class="wrap reveal">
+    <span class="eyebrow">Você recebe os dois valores juntos</span>
+    <h2>Proteção completa ou só rastreamento.<br>Você escolhe com os números na mão.</h2>
+    <div class="dual">
+      <div class="card main">
+        <span class="tag">Mais escolhido</span>
+        <h3>Proteção Veicular</h3>
+        <p class="who">Pra quem quer o carro coberto contra roubo, furto, colisão e imprevistos</p>
+        <ul>
+          <li><strong>Sem análise de crédito</strong> e sem análise de perfil de condutor</li>
+          <li>Cobertura contra <strong>roubo, furto e colisão</strong></li>
+          <li><strong>Rastreador incluso, com acesso pra você</strong>, não só pra central</li>
+          <li>Guincho e assistência 24h</li>
+          <li>Associação regulamentada, <strong>com fundo garantidor</strong></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Rastreamento</h3>
+        <p class="who">Pra quem quer saber onde o veículo está, a qualquer hora, no celular</p>
+        <ul>
+          <li>Localização em tempo real no aplicativo</li>
+          <li><strong>Central 24h</strong> + equipe especializada em recuperação</li>
+          <li>Alerta de movimento e de sinistro</li>
+          <li>Ideal pra <strong>moto de trabalho e frota pequena</strong></li>
+          <li>Instalação com garantia do equipamento</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COMO FUNCIONA ==================== -->
+<section style="padding-top:0">
+  <div class="wrap reveal">
+    <span class="eyebrow">Do primeiro oi ao carro protegido</span>
+    <h2>Três passos. Nenhuma burocracia.</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="n">Passo 1</span>
+        <h3>Você pede a cotação</h3>
+        <p>Manda os dados do veículo pelo formulário aqui embaixo. Cai direto no WhatsApp da nossa central.</p>
+      </div>
+      <div class="step">
+        <span class="n">Passo 2</span>
+        <h3>Recebe os dois valores</h3>
+        <p>Proteção completa e rastreamento, lado a lado, em minutos. Sem consulta ao seu nome, sem pegadinha de letra miúda.</p>
+      </div>
+      <div class="step">
+        <span class="n">Passo 3</span>
+        <h3>Agenda a instalação</h3>
+        <p>Equipe própria instala, testa com você e pronto: veículo protegido e aplicativo na sua mão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONFIANÇA ==================== -->
+<section class="trust">
+  <div class="wrap trust-grid reveal">
+    <div>
+      <span class="eyebrow">Cliente real, caso real</span>
+      <blockquote>
+        “Satisfação total, tive minha moto <span class="hl">recuperada em menos de 1 hora</span>. Excelente serviço, com profissionais especializados. Recomendo!”
+      </blockquote>
+      <p class="quote-by"><strong>Horestes Santos</strong> · cliente Ciasat</p>
+    </div>
+    <div class="trust-side">
+      <p><strong>A Ciasat não nasceu ontem.</strong> Somos uma empresa de Ribeirão Preto que monitora frotas de grandes companhias desde 2011, mais de 10 mil clientes e meio bilhão de reais em patrimônio sob nossos olhos, todos os dias.</p>
+      <p>Agora, a mesma central e a mesma tecnologia que as empresas usam estão disponíveis pro seu carro e pra sua moto.</p>
+      <img src="assets/image_apr_1.png" alt="Painel de monitoramento Ciasat com veículos em tempo real no mapa">
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section>
+  <div class="wrap reveal" style="max-width:760px">
+    <span class="eyebrow">Perguntas de quem tá chegando</span>
+    <h2>O que todo mundo pergunta antes de fechar</h2>
+    <details>
+      <summary>Proteção veicular é a mesma coisa que seguro?</summary>
+      <div class="a">Não, e é por isso que cabe no seu bolso. A proteção veicular é feita por uma <strong>associação regulamentada, com fundo garantidor</strong>, sem a estrutura de custos de uma seguradora. As regras de uso são as mesmas (documento em dia, CNH válida), mas <strong>sem análise de crédito nem de perfil</strong>.</div>
+    </details>
+    <details>
+      <summary>Estou com o nome negativado. Posso contratar?</summary>
+      <div class="a">Pode. <strong>A gente não consulta órgãos de proteção ao crédito.</strong> A cotação sai igual pra todo mundo.</div>
+    </details>
+    <details>
+      <summary>Meu carro é modificado / rebaixado. Aceita?</summary>
+      <div class="a">Aceita, modificação não é motivo de recusa aqui: o valor é calculado pelo veículo, e você fica sabendo tudo <strong>antes</strong> de fechar.</div>
+    </details>
+    <details>
+      <summary>E se acontecer alguma coisa, quanto tempo pra receber?</summary>
+      <div class="a">Falando de forma honesta, o prazo de indenização é de <strong>até 90 dias</strong>, um pouco mais que o de seguradora tradicional. Em troca, você paga bem menos por mês e ninguém te recusa na entrada. Transparência total, sem surpresa depois.</div>
+    </details>
+    <details>
+      <summary>O rastreador é da central ou eu também vejo?</summary>
+      <div class="a"><strong>Você também vê.</strong> Diferente do rastreador embutido de seguradora (que só a seguradora acessa), aqui o aplicativo fica na sua mão: localização, histórico e alertas em tempo real.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ==================== COTAÇÃO ==================== -->
+<section class="quote-sec" id="cotacao" style="padding-top:0">
+  <div class="wrap reveal" style="max-width:760px">
+    <span class="eyebrow">Leva menos de um minuto</span>
+    <h2>Sua cotação, com os dois valores,<br>direto no seu WhatsApp</h2>
+    <div class="form-card">
+      <h3>Cotação grátis</h3>
+      <p class="fsub">Preenche aqui, aperta o botão e a conversa já abre no WhatsApp com seus dados prontos. Nada é salvo antes de você enviar.</p>
+      <form id="quoteForm">
+        <div class="fgrid">
+          <div class="field">
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" name="nome" required autocomplete="name" placeholder="Como você quer ser chamado">
+          </div>
+          <div class="field">
+            <label for="cidade">Sua cidade</label>
+            <input type="text" id="cidade" name="cidade" required placeholder="Ex.: Ribeirão Preto">
+          </div>
+          <div class="field">
+            <label for="tipo">Tipo de veículo</label>
+            <select id="tipo" name="tipo" required>
+              <option value="" disabled selected>Escolher</option>
+              <option>Carro</option>
+              <option>Moto</option>
+              <option>Utilitário / pick-up</option>
+              <option>Frota pequena (2 a 20 veículos)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="modelo">Modelo e ano</label>
+            <input type="text" id="modelo" name="modelo" required placeholder="Ex.: Onix 2019">
+          </div>
+          <div class="field full">
+            <label for="interesse">O que você quer cotar?</label>
+            <select id="interesse" name="interesse" required>
+              <option>Proteção completa (me manda os dois valores)</option>
+              <option>Só rastreamento</option>
+              <option>Ainda não sei, quero entender as opções</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="cta">Receber minha cotação no WhatsApp</button>
+        <p class="form-note">Sem análise de crédito · sem consulta ao seu nome · sem compromisso</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo_ciasat_hz.png" alt="Ciasat">
+    <div class="addr">
+      Av. Anhanguera, 859, Alto da Boa Vista, Ribeirão Preto/SP<br>
+      Central 24h: 0800 940 0506 · Vendas: (16) 3505-2040
+    </div>
+    <div>© Ciasat · Proteção veicular em parceria com a Conecta,<br>associação regulamentada com fundo garantidor.</div>
+  </div>
+</footer>
+
+<script>
+  // ██ [VALIDAR] número oficial de WhatsApp da central de cotação B2C ██
+  const WHATSAPP_NUMERO = "5516350520 40".replace(/\s/g,""); // placeholder: central de vendas fixa, TROCAR pelo WhatsApp real
+
+  document.getElementById("quoteForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const f = new FormData(this);
+    const msg =
+      `Olá! Quero uma cotação Ciasat Conecta.\n` +
+      `Nome: ${f.get("nome")}\n` +
+      `Cidade: ${f.get("cidade")}\n` +
+      `Veículo: ${f.get("tipo")}, ${f.get("modelo")}\n` +
+      `Interesse: ${f.get("interesse")}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`, "_blank");
+  });
+
+  // reveal on scroll (respeita reduced motion)
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  }
+</script>
+</body>
+</html>
