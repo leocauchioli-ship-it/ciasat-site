@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // aplica o tema salvo antes do CSS pintar, pra não piscar. Padrão: escuro (não segue prefers-color-scheme do sistema)
+  (function(){
+    var saved = localStorage.getItem("ciasat-theme");
+    if (saved === "light") document.documentElement.setAttribute("data-theme", "light");
+  })();
+</script>
 <title>Ciasat, Gerenciamento via Satélite | Telemetria, Gestão de Frota e Proteção Veicular</title>
 <meta name="description" content="Desde 2011 em Ribeirão Preto: telemetria inteligente, gestão logística de frota, rastreamento e proteção veicular. Mais de 10 mil clientes e meio bilhão em patrimônio monitorado.">
 <!--
@@ -24,10 +31,29 @@
     --orange:#F26522;
     --sat-blue:#35A8DC;
     --ice:#EAF3FA;
+    --head:#FFFFFF;
     --white:#FFFFFF;
     --ink:#0B2440;
     --line:rgba(53,168,220,.2);
     --radius:14px;
+    --toggle-track:rgba(255,255,255,.12);
+    --toggle-icon:#EAF3FA;
+    --muted:#B9CFE2;
+    --muted-2:#8FABC4;
+    --nav-bg:rgba(7,22,39,.92);
+  }
+  :root[data-theme="light"]{
+    --navy-900:#F3F6FA;
+    --navy-800:#FFFFFF;
+    --ice:#3A4756;
+    --head:#0B2440;
+    --line:rgba(11,36,64,.14);
+    --sat-blue:#1C7FB0;
+    --toggle-track:rgba(11,36,64,.1);
+    --toggle-icon:#0B2440;
+    --muted:#4C5A68;
+    --muted-2:#69768A;
+    --nav-bg:rgba(243,246,250,.85);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -54,9 +80,9 @@
   h2{
     font-family:'Archivo Black',sans-serif;
     font-size:clamp(1.55rem,3vw,2.2rem);
-    color:var(--white);line-height:1.15;margin:14px 0;
+    color:var(--head);line-height:1.15;margin:14px 0;
   }
-  .sub{color:#B9CFE2;max-width:44rem;font-size:1.04rem}
+  .sub{color:var(--muted);max-width:44rem;font-size:1.04rem}
   section{padding:78px 0}
 
   /* ---------- utility bar ---------- */
@@ -68,16 +94,16 @@
     display:flex;justify-content:flex-end;gap:22px;padding:8px 24px;
   }
   .utilbar a{
-    color:#8FABC4;text-decoration:none;
+    color:var(--muted-2);text-decoration:none;
     display:flex;align-items:center;gap:6px;
   }
-  .utilbar a:hover{color:var(--white)}
+  .utilbar a:hover{color:var(--head)}
   .utilbar a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
 
   /* ---------- nav ---------- */
   .nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(7,22,39,.92);backdrop-filter:blur(10px);
+    background:var(--nav-bg);backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
   .nav .wrap{
@@ -87,9 +113,9 @@
   .nav img{height:42px;width:auto}
   .nav ul{display:flex;gap:26px;list-style:none}
   .nav ul a{
-    text-decoration:none;font-weight:600;font-size:.95rem;color:#B9CFE2;
+    text-decoration:none;font-weight:600;font-size:.95rem;color:var(--muted);
   }
-  .nav ul a:hover{color:var(--white)}
+  .nav ul a:hover{color:var(--head)}
   .nav .cta-sm{
     background:var(--orange);color:var(--white);text-decoration:none;
     font-weight:700;font-size:.92rem;padding:11px 20px;border-radius:999px;
@@ -117,7 +143,7 @@
   h1{
     font-family:'Archivo Black',sans-serif;
     font-size:clamp(2rem,4.2vw,3.1rem);
-    line-height:1.1;color:var(--white);margin:18px 0 20px;
+    line-height:1.1;color:var(--head);margin:18px 0 20px;
   }
   h1 em{font-style:normal;color:var(--orange)}
   .hero .sub{margin-bottom:30px}
@@ -126,10 +152,10 @@
     margin-top:36px;
   }
   .hstat b{
-    font-family:'Archivo Black',sans-serif;font-size:1.5rem;color:var(--white);display:block;
+    font-family:'Archivo Black',sans-serif;font-size:1.5rem;color:var(--head);display:block;
   }
   .hstat b i{font-style:normal;color:var(--sat-blue);font-size:.7em}
-  .hstat span{font-size:.83rem;color:#8FABC4}
+  .hstat span{font-size:.83rem;color:var(--muted-2)}
   .hero-shot{position:relative}
   .hero-shot img{border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
   .hero-shot .live{
@@ -167,11 +193,11 @@
     font-size:.88rem;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);
   }
   .lane.b2c .who{color:var(--sat-blue)}
-  .lane h3{font-family:'Archivo Black',sans-serif;font-size:1.5rem;color:var(--white);line-height:1.2}
-  .lane p{color:#B9CFE2;font-size:.99rem;flex:1}
+  .lane h3{font-family:'Archivo Black',sans-serif;font-size:1.5rem;color:var(--head);line-height:1.2}
+  .lane p{color:var(--muted);font-size:.99rem;flex:1}
   .lane .go{
     align-self:flex-start;text-decoration:none;font-weight:700;
-    color:var(--white);display:flex;align-items:center;gap:8px;
+    color:var(--head);display:flex;align-items:center;gap:8px;
     border-bottom:2px solid var(--orange);padding-bottom:3px;
   }
   .lane.b2c .go{border-color:var(--sat-blue)}
@@ -189,8 +215,8 @@
     font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;
     color:var(--orange);display:block;margin-bottom:8px;
   }
-  .solcard h3{color:var(--white);font-size:1.18rem;font-weight:700;margin-bottom:10px}
-  .solcard p{color:#B9CFE2;font-size:.95rem;margin-bottom:14px}
+  .solcard h3{color:var(--head);font-size:1.18rem;font-weight:700;margin-bottom:10px}
+  .solcard p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
   .solcard .mods{display:flex;flex-wrap:wrap;gap:8px}
   .solcard .mod{
     font-size:.8rem;font-weight:600;color:var(--sat-blue);
@@ -201,16 +227,16 @@
   /* ---------- pilares ---------- */
   .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
   .pillar{border-left:3px solid var(--orange);padding:6px 0 6px 22px}
-  .pillar h3{color:var(--white);font-size:1.1rem;font-weight:700;margin-bottom:8px}
-  .pillar p{color:#B9CFE2;font-size:.94rem}
+  .pillar h3{color:var(--head);font-size:1.1rem;font-weight:700;margin-bottom:8px}
+  .pillar p{color:var(--muted);font-size:.94rem}
 
   /* ---------- proteção (ala 2) ---------- */
   .protecao{background:var(--navy-800)}
   .prot-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
   .prot-list{list-style:none;display:grid;gap:12px;margin:22px 0 30px}
-  .prot-list li{padding-left:26px;position:relative;color:#CFE0EE}
+  .prot-list li{padding-left:26px;position:relative;color:var(--ice)}
   .prot-list li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:700}
-  .prot-list li strong{color:var(--white)}
+  .prot-list li strong{color:var(--head)}
   .cta{
     display:inline-flex;align-items:center;gap:10px;
     background:var(--orange);color:var(--white);
@@ -226,10 +252,10 @@
     border-radius:var(--radius);padding:36px 32px;
   }
   .prot-side .big{
-    font-family:'Archivo Black',sans-serif;font-size:2.4rem;color:var(--white);line-height:1.05;
+    font-family:'Archivo Black',sans-serif;font-size:2.4rem;color:var(--head);line-height:1.05;
   }
   .prot-side .big em{font-style:normal;color:var(--sat-blue)}
-  .prot-side p{color:#8FABC4;font-size:.93rem;margin-top:14px}
+  .prot-side p{color:var(--muted-2);font-size:.93rem;margin-top:14px}
 
   /* ---------- depoimentos ---------- */
   .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:38px}
@@ -239,7 +265,7 @@
   }
   .q p{color:var(--ice);font-size:.99rem;line-height:1.55}
   .q p .hl{background:rgba(242,101,34,.22);padding:0 4px;border-radius:4px}
-  .q .by{margin-top:14px;color:#8FABC4;font-size:.88rem}
+  .q .by{margin-top:14px;color:var(--muted-2);font-size:.88rem}
   .q .by strong{color:var(--sat-blue)}
 
   /* ---------- empresa ---------- */
@@ -253,7 +279,7 @@
   }
   .adv div::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
   .empresa-side img{border-radius:12px;box-shadow:0 18px 55px rgba(0,0,0,.45)}
-  .empresa-side .cap{margin-top:12px;font-size:.85rem;color:#8FABC4;text-align:center}
+  .empresa-side .cap{margin-top:12px;font-size:.85rem;color:var(--muted-2);text-align:center}
 
   /* ---------- contato ---------- */
   .contato{background:var(--navy-800);border-top:1px solid var(--line)}
@@ -267,14 +293,36 @@
     font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;
     color:var(--sat-blue);display:block;margin-bottom:10px;
   }
-  .cont b{color:var(--white);font-size:1.12rem;display:block;margin-bottom:4px}
-  .cont p{color:#8FABC4;font-size:.92rem}
-  .cont a{color:var(--white);text-decoration:none;font-weight:600}
+  .cont b{color:var(--head);font-size:1.12rem;display:block;margin-bottom:4px}
+  .cont p{color:var(--muted-2);font-size:.92rem}
+  .cont a{color:var(--head);text-decoration:none;font-weight:600}
   .cont a:hover{color:var(--orange)}
 
-  footer{padding:36px 0 46px;color:#8FABC4;font-size:.87rem}
+  footer{padding:36px 0 46px;color:var(--muted-2);font-size:.87rem}
   footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
   footer img{height:40px;width:auto}
+
+  /* ---------- logo por tema ---------- */
+  /* logo_ciasat_hz.png tem "CIA" em branco: só funciona no escuro. logo-ciasat.png tem "CIA" em navy: só funciona no claro */
+  .logo-light{display:none}
+  :root[data-theme="light"] .logo-dark{display:none}
+  :root[data-theme="light"] .logo-light{display:block}
+  footer .logo-light{height:52px}
+
+  /* ---------- toggle de tema ---------- */
+  .theme-toggle{
+    position:relative;flex:none;
+    width:44px;height:44px;border-radius:50%;
+    background:var(--toggle-track);border:1px solid var(--line);
+    color:var(--toggle-icon);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background-color .25s ease, border-color .25s ease;
+  }
+  .theme-toggle:hover{border-color:var(--orange)}
+  .theme-toggle .ico-sun{display:none}
+  :root[data-theme="light"] .theme-toggle .ico-moon{display:none}
+  :root[data-theme="light"] .theme-toggle .ico-sun{display:block}
+  .theme-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
   .reveal.in{opacity:1;transform:none}
@@ -309,13 +357,18 @@
 
 <nav class="nav">
   <div class="wrap">
-    <img src="assets/logo_ciasat_hz.png" alt="Ciasat, Gerenciamento via Satélite">
+    <img class="logo-dark" src="assets/logo_ciasat_hz.png" alt="Ciasat, Gerenciamento via Satélite">
+    <img class="logo-light" src="assets/logo-ciasat.png" alt="Ciasat, Gerenciamento via Satélite">
     <ul>
       <li><a href="#logistica">Soluções logísticas</a></li>
       <li><a href="#protecao">Proteção veicular</a></li>
       <li><a href="#empresa">A empresa</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar para modo claro" aria-pressed="false">
+      <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    </button>
     <a class="cta-sm" href="#contato">Falar com um especialista</a>
   </div>
 </nav>
@@ -522,7 +575,8 @@
 
 <footer>
   <div class="wrap">
-    <img src="assets/logo_ciasat_hz.png" alt="Ciasat">
+    <img class="logo-dark" src="assets/logo_ciasat_hz.png" alt="Ciasat">
+    <img class="logo-light" src="assets/logo-ciasat.png" alt="Ciasat">
     <div>© Ciasat Gerenciamento via Satélite · desde 2011<br>Proteção veicular em parceria com a Conecta, associação regulamentada com fundo garantidor.</div>
   </div>
 </footer>
@@ -536,6 +590,22 @@
   } else {
     document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
   }
+
+  const themeToggle = document.getElementById("themeToggle");
+  const root = document.documentElement;
+  function setTheme(mode){
+    if (mode === "light") { root.setAttribute("data-theme", "light"); }
+    else { root.removeAttribute("data-theme"); }
+    localStorage.setItem("ciasat-theme", mode);
+    themeToggle.setAttribute("aria-pressed", mode === "light" ? "true" : "false");
+    themeToggle.setAttribute("aria-label", mode === "light" ? "Alternar para modo escuro" : "Alternar para modo claro");
+  }
+  themeToggle.addEventListener("click", () => {
+    const isLight = root.getAttribute("data-theme") === "light";
+    setTheme(isLight ? "dark" : "light");
+  });
+  // sincroniza o aria-pressed inicial com o que o script do <head> já aplicou
+  setTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
 </script>
 </body>
 </html>

@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // aplica o tema salvo antes do CSS pintar, pra não piscar. Padrão: escuro (não segue prefers-color-scheme do sistema)
+  (function(){
+    var saved = localStorage.getItem("ciasat-theme");
+    if (saved === "light") document.documentElement.setAttribute("data-theme", "light");
+  })();
+</script>
 <title>Proteção Veicular Ciasat Conecta, cotação em minutos sem análise de crédito</title>
 <meta name="description" content="Proteção veicular e rastreamento pra quem a seguradora complica. Empresa de Ribeirão Preto com 10 mil clientes e 95% de recuperação. Cotação grátis pelo WhatsApp.">
 <!--
@@ -24,9 +31,27 @@
     --orange-soft:#FF8A4C;
     --sat-blue:#35A8DC;
     --ice:#EAF3FA;
+    --head:#FFFFFF;
     --white:#FFFFFF;
     --ink:#0B2440;
     --radius:14px;
+    --line:rgba(53,168,220,.2);
+    --muted-2:#8FABC4;
+    --toggle-track:rgba(255,255,255,.12);
+    --toggle-icon:#EAF3FA;
+    --nav-bg:rgba(7,22,39,.92);
+  }
+  :root[data-theme="light"]{
+    --navy-900:#F3F6FA;
+    --navy-800:#FFFFFF;
+    --ice:#3A4756;
+    --head:#0B2440;
+    --sat-blue:#1C7FB0;
+    --line:rgba(11,36,64,.14);
+    --muted-2:#5C6B7A;
+    --toggle-track:rgba(11,36,64,.1);
+    --toggle-icon:#0B2440;
+    --nav-bg:rgba(243,246,250,.85);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -62,12 +87,31 @@
     padding:18px 0;gap:16px;
   }
   .topbar img{height:48px;width:auto}
+  .topbar-brand{display:flex;align-items:center;gap:14px}
+  /* logo_ciasat_hz.png tem "CIA" em branco: só funciona no escuro. logo-ciasat.png tem "CIA" em navy: só funciona no claro */
+  .logo-light{display:none}
+  :root[data-theme="light"] .logo-dark{display:none}
+  :root[data-theme="light"] .logo-light{display:block}
+  footer .logo-light{height:52px}
+  .theme-toggle{
+    position:relative;flex:none;
+    width:40px;height:40px;border-radius:50%;
+    background:var(--toggle-track);border:1px solid var(--line);
+    color:var(--toggle-icon);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background-color .25s ease, border-color .25s ease;
+  }
+  .theme-toggle:hover{border-color:var(--orange)}
+  .theme-toggle .ico-sun{display:none}
+  :root[data-theme="light"] .theme-toggle .ico-moon{display:none}
+  :root[data-theme="light"] .theme-toggle .ico-sun{display:block}
+  .theme-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
   .topbar .since{
     font-family:'Saira Condensed',sans-serif;font-weight:600;
     font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;
     color:var(--sat-blue);text-align:right;
   }
-  .topbar .since strong{color:var(--white);display:block;font-size:.95rem}
+  .topbar .since strong{color:var(--head);display:block;font-size:.95rem}
 
   /* ---------- hero ---------- */
   .hero{
@@ -93,14 +137,14 @@
     font-family:'Archivo Black',sans-serif;
     font-size:clamp(2.1rem, 4.6vw, 3.4rem);
     line-height:1.08;letter-spacing:-.01em;
-    color:var(--white);
+    color:var(--head);
     margin:18px 0 20px;
   }
   h1 .flip{color:var(--orange)}
   .hero p.sub{
-    font-size:1.13rem;color:#B9CFE2;max-width:34rem;margin-bottom:30px;
+    font-size:1.13rem;color:var(--ice);max-width:34rem;margin-bottom:30px;
   }
-  .hero p.sub strong{color:var(--white)}
+  .hero p.sub strong{color:var(--head)}
 
   .cta{
     display:inline-flex;align-items:center;gap:10px;
@@ -113,7 +157,7 @@
   }
   .cta:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(242,101,34,.45)}
   .cta svg{flex:none}
-  .cta-note{margin-top:12px;font-size:.9rem;color:#8FABC4}
+  .cta-note{margin-top:12px;font-size:.9rem;color:var(--muted-2)}
 
   /* ---------- A PLACA (assinatura) ---------- */
   .plate-zone{display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -148,13 +192,13 @@
     font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
     padding-bottom:14px;
   }
-  .plate-foot{font-size:.85rem;color:#8FABC4;text-align:center;max-width:300px}
+  .plate-foot{font-size:.85rem;color:var(--muted-2);text-align:center;max-width:300px}
 
   /* ---------- barra de prova ---------- */
   .proofbar{
     background:var(--navy-800);
-    border-top:1px solid rgba(53,168,220,.2);
-    border-bottom:1px solid rgba(53,168,220,.2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
   }
   .proofbar .wrap{
     display:grid;grid-template-columns:repeat(4,1fr);
@@ -165,9 +209,9 @@
   }
   .proof b{
     font-family:'Archivo Black',sans-serif;font-size:1.55rem;
-    color:var(--white);display:block;
+    color:var(--head);display:block;
   }
-  .proof span{font-size:.85rem;color:#8FABC4}
+  .proof span{font-size:.85rem;color:var(--muted-2)}
   .proof b em{color:var(--orange);font-style:normal}
 
   /* ---------- seções ---------- */
@@ -175,16 +219,16 @@
   h2{
     font-family:'Archivo Black',sans-serif;
     font-size:clamp(1.6rem, 3.2vw, 2.3rem);
-    color:var(--white);line-height:1.15;
+    color:var(--head);line-height:1.15;
     margin:14px 0 14px;
   }
-  .section-sub{color:#B9CFE2;max-width:38rem;font-size:1.05rem}
+  .section-sub{color:var(--ice);max-width:38rem;font-size:1.05rem}
 
   /* perfis */
   .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
   .chip{
     background:var(--navy-800);
-    border:1px solid rgba(53,168,220,.25);
+    border:1px solid var(--line);
     border-radius:999px;padding:12px 20px;
     font-weight:600;font-size:.98rem;color:var(--ice);
     display:flex;align-items:center;gap:9px;
@@ -195,7 +239,7 @@
   .dual{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;margin-top:36px}
   .card{
     background:var(--navy-800);
-    border:1px solid rgba(53,168,220,.22);
+    border:1px solid var(--line);
     border-radius:var(--radius);
     padding:34px 30px;
     position:relative;
@@ -213,22 +257,22 @@
   }
   .card h3{
     font-family:'Archivo Black',sans-serif;font-size:1.35rem;
-    color:var(--white);margin-bottom:6px;
+    color:var(--head);margin-bottom:6px;
   }
   .card .who{color:var(--sat-blue);font-weight:600;font-size:.95rem;margin-bottom:18px}
   .card ul{list-style:none;display:grid;gap:11px;margin-bottom:8px}
-  .card li{padding-left:26px;position:relative;color:#CFE0EE;font-size:.99rem}
+  .card li{padding-left:26px;position:relative;color:var(--ice);font-size:.99rem}
   .card li::before{
     content:"✓";position:absolute;left:0;top:0;
     color:var(--orange);font-weight:700;
   }
-  .card li strong{color:var(--white)}
+  .card li strong{color:var(--head)}
 
   /* ---------- passos ---------- */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
   .step{
     background:var(--navy-800);border-radius:var(--radius);
-    border:1px solid rgba(53,168,220,.18);
+    border:1px solid var(--line);
     padding:28px 24px;
   }
   .step .n{
@@ -236,40 +280,40 @@
     color:var(--orange);font-size:1rem;letter-spacing:.14em;
     display:block;margin-bottom:10px;
   }
-  .step h3{color:var(--white);font-size:1.12rem;font-weight:700;margin-bottom:8px}
-  .step p{color:#B9CFE2;font-size:.95rem}
+  .step h3{color:var(--head);font-size:1.12rem;font-weight:700;margin-bottom:8px}
+  .step p{color:var(--ice);font-size:.95rem}
 
   /* ---------- depoimento + institucional ---------- */
   .trust{background:var(--navy-800)}
   .trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
   blockquote{
-    font-size:1.35rem;line-height:1.5;color:var(--white);
+    font-size:1.35rem;line-height:1.5;color:var(--head);
     font-weight:500;
   }
   blockquote .hl{background:rgba(242,101,34,.25);padding:0 4px;border-radius:4px}
-  .quote-by{margin-top:16px;color:#8FABC4;font-size:.95rem}
+  .quote-by{margin-top:16px;color:var(--muted-2);font-size:.95rem}
   .quote-by strong{color:var(--sat-blue)}
-  .trust-side p{color:#B9CFE2;margin-bottom:16px}
-  .trust-side p strong{color:var(--white)}
+  .trust-side p{color:var(--ice);margin-bottom:16px}
+  .trust-side p strong{color:var(--head)}
   .trust-side img{border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
 
   /* ---------- FAQ ---------- */
   details{
     background:var(--navy-800);
-    border:1px solid rgba(53,168,220,.18);
+    border:1px solid var(--line);
     border-radius:12px;margin-bottom:12px;
     overflow:hidden;
   }
   summary{
     cursor:pointer;list-style:none;
-    padding:20px 24px;font-weight:600;color:var(--white);
+    padding:20px 24px;font-weight:600;color:var(--head);
     display:flex;justify-content:space-between;align-items:center;gap:16px;
   }
   summary::-webkit-details-marker{display:none}
   summary::after{content:"+";color:var(--orange);font-size:1.4rem;font-weight:700;flex:none}
   details[open] summary::after{content:"–"}
-  details .a{padding:0 24px 22px;color:#B9CFE2;font-size:.98rem}
-  details .a strong{color:var(--white)}
+  details .a{padding:0 24px 22px;color:var(--ice);font-size:.98rem}
+  details .a strong{color:var(--head)}
 
   /* ---------- form ---------- */
   .quote-sec{padding-bottom:90px}
@@ -293,14 +337,14 @@
     padding:13px 14px;border-radius:10px;
     border:1.5px solid #C9D8E4;background:#F7FAFC;color:var(--ink);
   }
-  input:focus,select:focus{outline:3px solid rgba(53,168,220,.4);border-color:var(--sat-blue)}
+  input:focus,select:focus{outline:3px solid var(--line);border-color:var(--sat-blue)}
   .form-card .cta{width:100%;justify-content:center;margin-top:22px;font-size:1.12rem}
   .form-note{margin-top:14px;font-size:.85rem;color:#5B7288;text-align:center}
 
   /* ---------- footer ---------- */
   footer{
-    border-top:1px solid rgba(53,168,220,.15);
-    padding:34px 0 44px;color:#8FABC4;font-size:.88rem;
+    border-top:1px solid var(--line);
+    padding:34px 0 44px;color:var(--muted-2);font-size:.88rem;
   }
   footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
   footer img{height:42px;width:auto}
@@ -327,7 +371,14 @@
 <body>
 
 <header class="wrap topbar">
-  <img src="assets/logo_ciasat_hz.png" alt="Ciasat, Gerenciamento via Satélite">
+  <div class="topbar-brand">
+    <img class="logo-dark" src="assets/logo_ciasat_hz.png" alt="Ciasat, Gerenciamento via Satélite">
+    <img class="logo-light" src="assets/logo-ciasat.png" alt="Ciasat, Gerenciamento via Satélite">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar para modo claro" aria-pressed="false">
+      <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    </button>
+  </div>
   <div class="since">Ribeirão Preto · SP<strong>Protegendo veículos desde 2011</strong></div>
 </header>
 
@@ -541,7 +592,8 @@
 
 <footer>
   <div class="wrap">
-    <img src="assets/logo_ciasat_hz.png" alt="Ciasat">
+    <img class="logo-dark" src="assets/logo_ciasat_hz.png" alt="Ciasat">
+    <img class="logo-light" src="assets/logo-ciasat.png" alt="Ciasat">
     <div class="addr">
       Av. Anhanguera, 859, Alto da Boa Vista, Ribeirão Preto/SP<br>
       Central 24h: 0800 940 0506 · Vendas: (16) 3505-2040
@@ -575,6 +627,21 @@
   } else {
     document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
   }
+
+  const themeToggle = document.getElementById("themeToggle");
+  const root = document.documentElement;
+  function setTheme(mode){
+    if (mode === "light") { root.setAttribute("data-theme", "light"); }
+    else { root.removeAttribute("data-theme"); }
+    localStorage.setItem("ciasat-theme", mode);
+    themeToggle.setAttribute("aria-pressed", mode === "light" ? "true" : "false");
+    themeToggle.setAttribute("aria-label", mode === "light" ? "Alternar para modo escuro" : "Alternar para modo claro");
+  }
+  themeToggle.addEventListener("click", () => {
+    const isLight = root.getAttribute("data-theme") === "light";
+    setTheme(isLight ? "dark" : "light");
+  });
+  setTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
 </script>
 </body>
 </html>
